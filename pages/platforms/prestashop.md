@@ -52,6 +52,8 @@ Which version of the plugin you can use depends on your PrestaShop and PHP versi
 | Version 6 | 9.x (highly recommended), or 8.2.x with best-effort support | 8.3 or higher |
 | Version 5 | 1.7.8 through 9.x. PrestaShop 9, including its Hummingbird checkout, needs version 5.2.0 or higher | 7.4 through 8.5 |
 
+Version 6 gets the latest features. Version 5 gets only critical fixes and security patches.
+
 PrestaShop does not officially support PHP 8.3 on PrestaShop 8.2. The plugin works on it, but other modules can stop working, and we cannot solve each problem. Test your shop on PHP 8.3 first.
 
 To upgrade from version 5 to version 6, set your shop to PHP 8.3 or higher first, then upload version 6. Do you use a PrestaShop version below 8.2? Stay on version 5.

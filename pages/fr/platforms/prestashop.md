@@ -52,6 +52,8 @@ Vos versions de PrestaShop et de PHP déterminent la version du plugin que vous 
 | Version 6 | 9.x (fortement recommandé), ou 8.2.x sans garantie de prise en charge complète | 8.3 ou supérieur |
 | Version 5 | 1.7.8 à 9.x. PrestaShop 9, y compris sa commande Hummingbird, nécessite la version 5.2.0 ou supérieure | 7.4 à 8.5 |
 
+La version 6 reçoit les dernières fonctionnalités. La version 5 ne reçoit plus que les corrections critiques et les correctifs de sécurité.
+
 PrestaShop ne prend pas officiellement en charge PHP 8.3 sur PrestaShop 8.2. Le plugin fonctionne avec cette combinaison, mais d'autres modules peuvent cesser de fonctionner, et nous ne pouvons pas résoudre chaque problème. Testez d'abord votre boutique avec PHP 8.3.
 
 Vous passez de la version 5 à la version 6 ? Passez d'abord votre boutique à PHP 8.3 ou supérieur, puis chargez la version 6. Vous utilisez une version de PrestaShop inférieure à 8.2 ? Restez sur la version 5.
