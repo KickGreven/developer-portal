@@ -721,15 +721,33 @@ To set a timeout or a proxy of your own, pass a Symfony `HttpClientInterface` as
 
 You can send up to 50 orders in one request. The client sends the orders as a JSON list, whatever the keys of the array. For an empty array, it sends the request without a body. The client does not check how many orders the array holds.
 
-Money is expressed in whole micros, so one euro is 1,000,000:
+#### Add the order lines
+
+Put the order lines of the order in `lines` before you push the order. An order line needs a `sourceId`, a product with a `name` and a `sourceId`, and a `quantity`. The price is optional.
 
 ```php
 use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\Money;
+use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\OrderLine;
+use MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Model\OrderLineProduct;
+
+$product           = new OrderLineProduct();
+$product->name     = 'Blue T-shirt';
+$product->sourceId = 'PRODUCT-311';
 
 $price           = new Money();
 $price->currency = 'EUR';
 $price->micros   = 24950000;   // EUR 24.95
+
+$line           = new OrderLine();
+$line->sourceId = 'LINE-5001';
+$line->product  = $product;
+$line->quantity = 2;
+$line->price    = $price;
+
+$order->lines = [$line];
 ```
+
+Send the ID that the order line has in your shop as `sourceId` of the line. MyParcel names the line by this ID in a command, see [Order shipments](#order-shipments). A price is a `Money` model. It holds the amount in whole micros, so one euro is 1,000,000.
 
 #### Read the result of each order
 
