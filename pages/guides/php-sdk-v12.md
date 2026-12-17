@@ -817,8 +817,7 @@ A push can also fail in these ways:
 |---------------|---------------------|
 | The shop is not connected, or MyParcel no longer has the connection. | A `ConnectException`. See [Errors](#errors). |
 | The order cannot be encoded as JSON, such as a text with invalid UTF-8. | A Symfony `NotEncodableValueException` or the `ValidationException`. No request goes out. |
-| MyParcel answered with an error for the whole request, or with a status or a content type that the spec does not name, such as an HTML error page of a proxy. | An exception that implements `MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\ApiException`, such as `PostWebhookOrderBadRequestException` for a 400 or `BadResponseException` for the HTML page. |
-| MyParcel answered with a body that is not valid JSON. | A Symfony `NotEncodableValueException` or a `Jane\Component\JsonSchemaRuntime\Exception\MalformedJsonException`. |
+| MyParcel answered with an error for the whole request. | An exception that implements `MyParcelNL\Sdk\Client\Generated\Jane\EcommerceApi\Exception\ApiException`, such as `PostWebhookOrderBadRequestException` for a 400. |
 | The request did not reach MyParcel, or it timed out. | A Symfony `TransportExceptionInterface`. |
 
 ### Receiving commands
