@@ -751,7 +751,9 @@ Send the ID that the order line has in your shop as `sourceId` of the line. MyPa
 
 #### Read the result of each order
 
-A push that throws no exception can still contain orders that MyParcel did not accept. MyParcel answers the request with a success status, also when it does not accept some of the orders in it. The answer has one item for each order that you sent. An accepted item means that the order is in the queue of MyParcel. MyParcel processes the order later, so the order is not processed yet when you get the answer. Every other item is a problem that says what is wrong with that order. Read each item, or you miss the orders that MyParcel did not accept.
+MyParcel processes an order push asynchronously. MyParcel does not answer with an HTTP error when it does not accept one or all of the orders. The answer has one item for each order that you sent. An accepted item means that the order is in the queue of MyParcel. Every other item is a problem that says what is wrong with that order.
+
+An order does not show in the Backoffice until MyParcel has processed it. MyParcel reports the shipments of the order to you with a command, see [Receiving commands](#receiving-commands).
 
 ```php
 use MyParcelNL\Sdk\Services\Ecommerce\PushResultReader;
